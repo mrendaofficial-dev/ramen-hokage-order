@@ -133,12 +133,17 @@ function ambilIdentitasMejaQR() {
         .trim()
         .toUpperCase();
 
-    const daftarMejaLt1 = Array.from(
-        { length: 15 },
-        function(_, index) {
-            return "L1-" + String(index + 1).padStart(2, "0");
-        }
-    );
+    const daftarMejaLt1 = [
+        "L1-01",
+        "L1-02",
+        "L1-03",
+        "L1-04",
+        "L1-05",
+        "L1-06",
+        "L1-07",
+        "L1-08",
+        "L1-09"
+    ];
 
     if (!daftarMejaLt1.includes(meja)) {
 
@@ -259,10 +264,9 @@ requestAnimationFrame(function() {
 });
     } else {
 
-        // Tampilkan menu lantai 1 segera; pengaturan server diperbarui di belakang layar.
-        // Lantai 2 saat ini nonaktif, jadi mode aman awal adalah KUNCI_LANTAI.
-        modeOrder = "KUNCI_LANTAI";
-        pilihLantai();
+        document.getElementById("menu").innerHTML = `
+            <h2>⏳ Memuat pengaturan Ramen Hokage...</h2>
+        `;
 
     }
 
@@ -1793,8 +1797,8 @@ function kirimOrder() {
             );
 
             alert(
-                "Tidak dapat memeriksa status kedai. " +
-                "Silakan muat ulang halaman."
+                "Mohon maaf, kami sudah tutup. " +
+                "Pesanan Anda tidak bisa diproses."
             );
 
         });
