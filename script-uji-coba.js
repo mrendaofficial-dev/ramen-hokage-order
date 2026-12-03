@@ -366,7 +366,8 @@ function tampilLantai1() {
 
 ${tombolTambahMenuLt1(index)}
 </div>
-        `;
+</div>
+`;
     }
 
     tampilanMenu += `
