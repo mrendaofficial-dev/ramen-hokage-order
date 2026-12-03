@@ -336,13 +336,7 @@ function resetPesanan() {
 function tampilLantai1() {
 
     let tampilanMenu = `
-        <h2>🍜 MENU RAMEN HOKAGE LT. 1</h2>
-
-        <div>
-            <button onclick="resetPesanan(); pilihLantai()">
-                ← GANTI LANTAI
-            </button>
-        </div>
+        <h2>🍜 MENU RAMEN HOKAGE</h2>
     `;
 
     // KELOMPOK MENU MAKANAN
@@ -362,7 +356,8 @@ function tampilLantai1() {
 
                 <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-              <button class="btn-kurang"
+              <div class="kontrol-jumlah">
+<button class="btn-kurang"
     onclick="ubahJumlah(${index}, -1)">−</button>
 
 <span id="jumlah-${index}">
@@ -370,7 +365,7 @@ function tampilLantai1() {
 </span>
 
 ${tombolTambahMenuLt1(index)}
-            </div>
+</div>
         `;
     }
 
@@ -397,7 +392,8 @@ ${tombolTambahMenuLt1(index)}
 
                 <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                <button class="btn-kurang"
+                <div class="kontrol-jumlah">
+<button class="btn-kurang"
     onclick="ubahJumlah(${index}, -1)">−</button>
 
 <span id="jumlah-${index}">
@@ -405,6 +401,7 @@ ${tombolTambahMenuLt1(index)}
 </span>
 
 ${tombolTambahMenuLt1(index)}
+</div>
 
 </div>
         `;
@@ -480,13 +477,7 @@ ${tombolTambahMenuLt1(index)}
 function tampilLantai2() {
 
     let tampilanMenu = `
-        <h2>🍜 MENU RAMEN HOKAGE LT. 2</h2>
-
-        <div>
-            <button onclick="resetPesanan(); pilihLantai()">
-                ← GANTI LANTAI
-            </button>
-        </div>
+        <h2>🍜 MENU RAMEN HOKAGE</h2>
     `;
 
     // KELOMPOK MENU MAKANAN
@@ -515,6 +506,7 @@ function tampilLantai2() {
 
                 <button class="btn-tambah"
                     onclick="ubahJumlahLt2(${index}, 1)">+</button>
+</div>
             </div>
         `;
     }
@@ -542,7 +534,8 @@ function tampilLantai2() {
 
                 <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                <button class="btn-kurang"
+                <div class="kontrol-jumlah">
+<button class="btn-kurang"
                     onclick="ubahJumlahLt2(${index}, -1)">−</button>
 
                 <span id="jumlah-lt2-${index}">
@@ -551,6 +544,7 @@ function tampilLantai2() {
 
                 <button class="btn-tambah"
                     onclick="ubahJumlahLt2(${index}, 1)">+</button>
+</div>
             </div>
         `;
     }
@@ -651,7 +645,8 @@ function tampilMenuGabungan() {
 
                     <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                    <button class="btn-kurang"
+                    <div class="kontrol-jumlah">
+<button class="btn-kurang"
                     onclick="ubahJumlahGabunganLt1(${index}, -1)">−</button>
 
                     <span id="jumlah-gabung-lt1-${index}">
@@ -660,6 +655,7 @@ function tampilMenuGabungan() {
 
                     <button class="btn-tambah"
                     onclick="ubahJumlahGabunganLt1(${index}, 1)">+</button>
+</div>
                 </div>
             `;
         }
@@ -684,7 +680,8 @@ function tampilMenuGabungan() {
 
                     <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                    <button class="btn-kurang"
+                    <div class="kontrol-jumlah">
+<button class="btn-kurang"
                     onclick="ubahJumlahGabunganLt2(${index}, -1)">−</button>
 
                     <span id="jumlah-gabung-lt2-${index}">
@@ -693,6 +690,7 @@ function tampilMenuGabungan() {
 
                     <button class="btn-tambah"
                     onclick="ubahJumlahGabunganLt2(${index}, 1)">+</button>
+</div>
                 </div>
             `;
         }
@@ -721,7 +719,8 @@ function tampilMenuGabungan() {
 
                     <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                    <button class="btn-kurang"
+                    <div class="kontrol-jumlah">
+<button class="btn-kurang"
                     onclick="ubahJumlahGabunganLt1(${index}, -1)">−</button>
 
                     <span id="jumlah-gabung-lt1-${index}">
@@ -730,6 +729,7 @@ function tampilMenuGabungan() {
 
                     <button class="btn-tambah"
                     onclick="ubahJumlahGabunganLt1(${index}, 1)">+</button>
+</div>
                 </div>
             `;
         }
@@ -754,7 +754,8 @@ function tampilMenuGabungan() {
 
                     <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                    <button class="btn-kurang"
+                    <div class="kontrol-jumlah">
+<button class="btn-kurang"
                     onclick="ubahJumlahGabunganLt2(${index}, -1)">−</button>
 
                     <span id="jumlah-gabung-lt2-${index}">
@@ -763,6 +764,7 @@ function tampilMenuGabungan() {
 
                     <button class="btn-tambah"
                     onclick="ubahJumlahGabunganLt2(${index}, 1)">+</button>
+</div>
                 </div>
             `;
         }
