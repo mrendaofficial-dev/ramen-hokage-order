@@ -511,3 +511,71 @@ button[onclick*="pilihLantai"]:hover {
         font-size: 15px;
     }
 }
+
+
+/* KONTROL JUMLAH MENU: TOMBOL MINUS, ANGKA, DAN PLUS SEJAJAR */
+.menu-item .kontrol-jumlah {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 12px auto 0;
+    flex-wrap: nowrap;
+}
+
+.menu-item .kontrol-jumlah button {
+    display: inline-flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.menu-item .kontrol-jumlah span {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    margin: 0;
+    line-height: 1;
+}
+
+.menu-item .kontrol-jumlah .status-menu-habis {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 11px;
+    color: #ff7777;
+}
+
+.menu-item .kontrol-jumlah button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Judul menu dibuat ringkas dan proporsional di layar HP */
+#menu > h2 {
+    text-align: center;
+    color: #f5c400;
+    margin: 28px 10px 24px;
+}
+
+@media (max-width: 600px) {
+    .menu-item .kontrol-jumlah {
+        gap: 8px;
+    }
+
+    .menu-item .kontrol-jumlah button {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+    }
+}
