@@ -5,49 +5,89 @@ const URL_API =
 
 
 
-const menuLt1 = [
+// MENU PELANGGAN DIAMBIL DARI MASTER_MENU
+let menuLt1 = [];
 
-    // =========================
-    // MAKANAN LT. 1
-    // =========================
+// ======================================
+// MENGAMBIL MENU DARI MASTER_MENU
+// ======================================
 
-    { nama: "RAMEN BEEF KUAH KARI", harga: 16000 },
-    { nama: "RAMEN BEEF KUAH ORI", harga: 16000 },
-    { nama: "RAMEN SEAFOOD", harga: 15000 },
-    { nama: "RAMEN KATSU KUAH KARI", harga: 13000 },
-    { nama: "RAMEN KATSU KUAH ORI", harga: 13000 },
-    { nama: "CHICKEN D STEAK", harga: 23000 },
-    { nama: "MIE AYAM ORI", harga: 10000 },
-    { nama: "MIE AYAM BASO", harga: 15000 },
-    { nama: "BASO 100% DAGING SAPI", harga: 13000 },
-    { nama: "KENTANG GORENG", harga: 10000 },
-    { nama: "DIMSUM", harga: 13000 },
-    { nama: "BASO TAHU", harga: 12000 },
-    { nama: "ROTI KOPI/KEJU", harga: 4000 },
-    { nama: "NASI GORENG BEEF", harga: 16000 },
-    { nama: "NASI GORENG AYAM", harga: 15000 },
-    { nama: "RICE BOWL BEEF", harga: 16000 },
-    { nama: "CHICKEN KATSU", harga: 17000 },
-    { nama: "MIX PLATER", harga: 12000 },
-    { nama: "LAIN-LAIN", harga: 1000 },
+function ambilMenuPelangganJSONP() {
 
-    // =========================
-    // MINUMAN LT. 1
-    // =========================
+    return new Promise(function(resolve, reject) {
 
-    { nama: "ES TEH MANIS", harga: 4000 },
-    { nama: "TEH HANGAT MANIS", harga: 3000 },
-    { nama: "AIR MINERAL", harga: 4000 },
-    { nama: "LEMON TEA", harga: 7000 },
-    { nama: "ES MILKY MATCHA", harga: 12000 },
-    { nama: "ES KOPI CARAMEL MACHIATO", harga: 12000 },
-    { nama: "ES KOPI AMERICANO", harga: 12000 },
-    { nama: "ES KOPI BROWN SUGAR", harga: 12000 },
-    { nama: "ES KOPI BUTTERSCOTH", harga: 13000 },
-    { nama: "LAIN-LAIN", harga: 1000 }
+        const callbackName =
+            "callbackMenuPelangganRH_" + Date.now();
 
-];
+        const script = document.createElement("script");
 
+        let selesai = false;
+
+        function bersihkan() {
+
+            if (selesai) return;
+
+            selesai = true;
+
+            clearTimeout(timer);
+
+            delete window[callbackName];
+
+            if (script.parentNode) {
+                script.parentNode.removeChild(script);
+            }
+        }
+
+        const timer = setTimeout(function() {
+
+            bersihkan();
+
+            reject(
+                new Error("Waktu mengambil daftar menu habis.")
+            );
+
+        }, 15000);
+
+        window[callbackName] = function(data) {
+
+            bersihkan();
+
+            if (
+                !data ||
+                data.status !== "success" ||
+                !Array.isArray(data.menu)
+            ) {
+                reject(
+                    new Error("Data menu dari server tidak valid.")
+                );
+                return;
+            }
+
+            resolve(data.menu);
+
+        };
+
+        script.onerror = function() {
+
+            bersihkan();
+
+            reject(
+                new Error("Gagal menghubungi server menu.")
+            );
+
+        };
+
+        script.src =
+            URL_API +
+            "?action=menuPelanggan&callback=" +
+            callbackName +
+            "&t=" +
+            Date.now();
+
+        document.head.appendChild(script);
+
+    });
+}
 
 const menuLt2 = [
     {
@@ -320,7 +360,7 @@ requestAnimationFrame(function() {
 
 function resetPesanan() {
 
-    jumlahMenuLt1 = Array(29).fill(0);
+    jumlahMenuLt1 = Array(menuLt1.length).fill(0);
 
     jumlahMenuLt2 = [
         0, 0, 0,
@@ -345,35 +385,40 @@ function tampilLantai1() {
             <div class="menu-container">
     `;
 
-    for (let index = 0; index <= 18; index++) {
+    menuLt1.forEach(function(menu, index) {
 
-        let menu = menuLt1[index];
+        if (
+            String(menu.kategori).toLowerCase() === "makanan"
+        ) {
 
-        tampilanMenu += `
-            <div class="menu-item">
-                <h3>${menu.nama}</h3>
+            tampilanMenu += `
+                <div class="menu-item">
+                    <h3>${menu.nama}</h3>
 
-                <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
+                    <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-              <div class="kontrol-jumlah">
-<button class="btn-kurang"
-    onclick="ubahJumlah(${index}, -1)">−</button>
+                    <div class="kontrol-jumlah">
 
-<span id="jumlah-${index}">
-    ${jumlahMenuLt1[index]}
-</span>
+                        <button class="btn-kurang"
+                            onclick="ubahJumlah(${index}, -1)">−</button>
 
-${tombolTambahMenuLt1(index)}
-</div>
-</div>
-`;
-    }
+                        <span id="jumlah-${index}">
+                            ${jumlahMenuLt1[index]}
+                        </span>
+
+                        ${tombolTambahMenuLt1(index)}
+
+                    </div>
+                </div>
+            `;
+        }
+
+    });
 
     tampilanMenu += `
             </div>
         </div>
     `;
-
 
     // KELOMPOK MENU MINUMAN
     tampilanMenu += `
@@ -382,42 +427,45 @@ ${tombolTambahMenuLt1(index)}
             <div class="menu-container">
     `;
 
-    for (let index = 19; index <= 28; index++) {
+    menuLt1.forEach(function(menu, index) {
 
-        let menu = menuLt1[index];
+        if (
+            String(menu.kategori).toLowerCase() === "minuman"
+        ) {
 
-        tampilanMenu += `
-            <div class="menu-item">
-                <h3>${menu.nama}</h3>
+            tampilanMenu += `
+                <div class="menu-item">
+                    <h3>${menu.nama}</h3>
 
-                <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
+                    <p>Rp${menu.harga.toLocaleString("id-ID")}</p>
 
-                <div class="kontrol-jumlah">
-<button class="btn-kurang"
-    onclick="ubahJumlah(${index}, -1)">−</button>
+                    <div class="kontrol-jumlah">
 
-<span id="jumlah-${index}">
-    ${jumlahMenuLt1[index]}
-</span>
+                        <button class="btn-kurang"
+                            onclick="ubahJumlah(${index}, -1)">−</button>
 
-${tombolTambahMenuLt1(index)}
-</div>
+                        <span id="jumlah-${index}">
+                            ${jumlahMenuLt1[index]}
+                        </span>
 
-</div>
-        `;
-    }
+                        ${tombolTambahMenuLt1(index)}
+
+                    </div>
+                </div>
+            `;
+        }
+
+    });
 
     tampilanMenu += `
             </div>
         </div>
     `;
 
-
     // TOTAL PESANAN
     tampilanMenu += `
         <h2 id="totalOrder">TOTAL: Rp0</h2>
     `;
-
 
     // KERANJANG
     tampilanMenu += `
@@ -426,7 +474,6 @@ ${tombolTambahMenuLt1(index)}
             <div id="daftarPesanan"></div>
         </div>
     `;
-
 
     // DATA PEMESAN
     tampilanMenu += `
@@ -471,7 +518,6 @@ ${tombolTambahMenuLt1(index)}
     tampilkanKeranjang();
 
 }
-
 
 
 function tampilLantai2() {
@@ -1107,7 +1153,7 @@ function kurangRamenBeefLt2() {
 }
 
 
-let jumlahMenuLt1 = Array(29).fill(0);
+let jumlahMenuLt1 = [];
 
 
 function ubahJumlah(index, perubahan) {
@@ -1826,35 +1872,62 @@ if (ambilIdentitasMejaQR()) {
         <h2>⏳ Memuat menu Ramen Hokage...</h2>
     `;
 
-    ambilStatusMenuPelangganJSONP()
+    Promise.all([
+        ambilMenuPelangganJSONP(),
+        ambilStatusMenuPelangganJSONP()
+    ])
 
-        .then(function(daftarMenu) {
+    .then(function(hasil) {
 
-            statusMenuPelanggan = {};
+        const daftarMenu = hasil[0];
+        const daftarStatus = hasil[1];
 
-            daftarMenu.forEach(function(menu) {
-                statusMenuPelanggan[menu.nama] = menu.status;
-            });
+        // SIMPAN MENU DARI MASTER_MENU
+        menuLt1 = daftarMenu.map(function(menu) {
 
-            statusMenuPelangganSiap = true;
-
-            console.log("Status menu berhasil dimuat:",
-                statusMenuPelanggan);
-
-            ambilModeDariServer();
-            mulaiPantauStatusMenuOtomatis();
-
-        })
-
-        .catch(function(error) {
-
-            console.error("Gagal membaca status menu:", error);
-
-            document.getElementById("menu").innerHTML = `
-                <h2>⚠️ MENU BELUM DAPAT DIMUAT</h2>
-                <p>Gagal membaca ketersediaan menu.</p>
-                <p>Silakan muat ulang halaman.</p>
-            `;
+            return {
+                id: menu.id,
+                nama: menu.nama,
+                harga: Number(menu.harga),
+                kategori: menu.kategori,
+                photo: menu.photo
+            };
 
         });
+
+        // SESUAIKAN JUMLAH PESANAN
+        jumlahMenuLt1 = Array(menuLt1.length).fill(0);
+
+        // SIMPAN STATUS KETERSEDIAAN MENU
+        statusMenuPelanggan = {};
+
+        daftarStatus.forEach(function(menu) {
+            statusMenuPelanggan[menu.nama] = menu.status;
+        });
+
+        statusMenuPelangganSiap = true;
+
+        console.log("Menu berhasil dimuat:", menuLt1);
+        console.log("Status menu:", statusMenuPelanggan);
+
+        // AMBIL MODE ORDER
+        ambilModeDariServer();
+
+        // MULAI PEMANTAUAN STATUS MENU
+        mulaiPantauStatusMenuOtomatis();
+
+    })
+
+    .catch(function(error) {
+
+        console.error("Gagal memuat menu:", error);
+
+        document.getElementById("menu").innerHTML = `
+            <h2>⚠️ MENU BELUM DAPAT DIMUAT</h2>
+            <p>${error.message}</p>
+            <p>Silakan muat ulang halaman.</p>
+        `;
+
+    });
+
 }
