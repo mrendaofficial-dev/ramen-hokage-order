@@ -632,3 +632,23 @@ button[onclick*="pilihLantai"]:hover {
         margin-right: auto;
     }
 }
+/* KHUSUS MEMUSATKAN KOTAK TOTAL */
+#menu #totalOrder,
+#menu #totalOrderLt2,
+#menu #totalOrderGabungan,
+#menu #konfirmasiTotal {
+    display: block !important;
+    box-sizing: border-box !important;
+
+    width: calc(100% - 40px) !important;
+    max-width: 500px !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    position: static !important;
+    float: none !important;
+    transform: none !important;
+
+    text-align: center !important;
+}
