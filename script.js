@@ -1915,11 +1915,14 @@ if (ambilIdentitasMejaQR()) {
         console.log("Menu berhasil dimuat:", menuLt1);
         console.log("Status menu:", statusMenuPelanggan);
 
-        // AMBIL MODE ORDER
-        ambilModeDariServer();
+        // MODE ORDER LANGSUNG UNTUK LANTAI 1
+modeOrder = "KUNCI_LANTAI";
 
-        // MULAI PEMANTAUAN STATUS MENU
-        mulaiPantauStatusMenuOtomatis();
+// TAMPILKAN MENU TANPA MENUNGGU SERVER PENGATURAN
+pilihLantai();
+
+// MULAI PEMANTAUAN STATUS MENU
+mulaiPantauStatusMenuOtomatis();
 
     })
 
