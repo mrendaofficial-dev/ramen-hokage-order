@@ -1426,7 +1426,9 @@ sessionStorage.removeItem(KUNCI_TOKEN_KASIR);
     }
 }
 
+
 async function tutupKedaiDashboard() {
+
     const inputPin = document.getElementById("pinKasirDashboard");
     const pin = inputPin.value.trim();
 
@@ -1435,27 +1437,89 @@ async function tutupKedaiDashboard() {
         return;
     }
 
-    if (!confirm("Yakin ingin menutup kedai dan menonaktifkan kode akses?")) {
+    const tombol = document.getElementById("btnTutupKedai");
+
+    const token =
+        localStorage.getItem(KUNCI_TOKEN_KASIR) ||
+        sessionStorage.getItem(KUNCI_TOKEN_KASIR) ||
+        "";
+
+    if (!token) {
+        alert("Token sesi kasir tidak ditemukan. Periksa sesi kasir.");
         return;
     }
 
-    const tombol = document.getElementById("btnTutupKedai");
-
     try {
+        tombol.disabled = true;
+        tombol.textContent = "MENGAMBIL LAPORAN...";
+
+        // 1. Ambil pratinjau laporan sebelum kedai ditutup.
+        const response = await fetch(
+            URL_API_KASIR +
+            "?action=pratinjauPenutupan&token=" +
+            encodeURIComponent(token) +
+            "&t=" + Date.now(),
+            {
+                method: "GET",
+                cache: "no-store"
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Gagal mengambil pratinjau laporan.");
+        }
+
+        const laporan = await response.json();
+
+        if (laporan.status !== "success") {
+            throw new Error(
+                laporan.pesan || "Pratinjau laporan gagal dibaca."
+            );
+        }
+
+        // 2. Susun ringkasan penutupan.
+        const tanggal = new Date(
+            laporan.tanggal + "T00:00:00+07:00"
+        ).toLocaleDateString("id-ID", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            timeZone: "Asia/Jakarta"
+        });
+
+        const ringkasan =
+            "RAMEN HOKAGE\n" +
+            "PRATINJAU PENUTUPAN KEDAI\n" +
+            "Tanggal: " + tanggal + "\n\n" +
+            "Omzet hari ini : " + rupiah(laporan.omzet) + "\n" +
+            "Tunai          : " + rupiah(laporan.tunai) + "\n" +
+            "QRIS           : " + rupiah(laporan.qris) + "\n\n" +
+            "Order gagal bayar : " +
+            Number(laporan.jumlahGagal || 0) + " order\n" +
+            "Nilai gagal bayar : " +
+            rupiah(laporan.nilaiGagal) + "\n\n" +
+            "Omzet hanya menghitung transaksi LUNAS.\n\n" +
+            "Apakah kamu yakin ingin melanjutkan penutupan kedai?";
+
+        tombol.disabled = false;
+        tombol.textContent = "🔒 TUTUP KEDAI";
+
+        // 3. Kasir memeriksa ringkasan sebelum mengonfirmasi.
+        if (!confirm(ringkasan)) {
+            return;
+        }
+
         tombol.disabled = true;
         tombol.textContent = "MENUTUP KEDAI...";
 
-        const token =
-    localStorage.getItem(KUNCI_TOKEN_KASIR) ||
-    sessionStorage.getItem(KUNCI_TOKEN_KASIR) ||
-    "";
-
+        // 4. Kirim perintah penutupan ke server.
         await kirimPerintahKedai({
             action: "tutupKedai",
             pin: pin,
             tokenKasir: token
         });
 
+        // 5. Verifikasi bahwa kedai benar-benar sudah tutup.
         let status = null;
 
         for (let i = 0; i < 8; i++) {
@@ -1464,33 +1528,41 @@ async function tutupKedaiDashboard() {
             try {
                 status = await bacaStatusKedaiDashboard();
 
-                if (status.status === "success" &&
-                    status.kedaiAktif === false) {
+                if (
+                    status.status === "success" &&
+                    status.kedaiAktif === false
+                ) {
                     break;
                 }
             } catch (error) {
-                // Coba ulang membaca status.
+                // Ulangi pemeriksaan status.
             }
+        }
+
+        if (!status || status.kedaiAktif !== false) {
+            throw new Error(
+                "Status penutupan belum dapat diverifikasi."
+            );
         }
 
         inputPin.value = "";
 
-        if (!status || status.kedaiAktif !== false) {
-            throw new Error("Status tutup kedai belum dapat diverifikasi.");
-        }
-
         localStorage.removeItem(KUNCI_TOKEN_KASIR);
-sessionStorage.removeItem(KUNCI_TOKEN_KASIR);
+        sessionStorage.removeItem(KUNCI_TOKEN_KASIR);
 
         tampilkanStatusKedaiDashboard(false);
 
-        alert("Kedai berhasil ditutup. Kode akses sudah dinonaktifkan.");
+        alert(
+            "KEDAI BERHASIL DITUTUP!\n\n" +
+            "Ringkasan penutupan telah tersimpan di server."
+        );
 
     } catch (error) {
-        console.error("Tutup kedai gagal:", error);
+        console.error("Proses penutupan gagal:", error);
         alert(error.message);
 
     } finally {
+        tombol.disabled = false;
         tombol.textContent = "🔒 TUTUP KEDAI";
         await cekStatusAwalKedai();
     }
