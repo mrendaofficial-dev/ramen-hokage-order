@@ -173,17 +173,22 @@ function ambilIdentitasMejaQR() {
         .toUpperCase();
 
     const daftarMejaLt1 = [
-        "L1-01",
-        "L1-02",
-        "L1-03",
-        "L1-04",
-        "L1-05",
-        "L1-06",
-        "L1-07",
-        "L1-08",
-        "L1-09"
-    ];
-
+    "L1-01",
+    "L1-02",
+    "L1-03",
+    "L1-04",
+    "L1-05",
+    "L1-06",
+    "L1-07",
+    "L1-08",
+    "L1-09",
+    "L1-10",
+    "L1-11",
+    "L1-12",
+    "L1-13",
+    "L1-14",
+    "L1-15"
+];
     if (!daftarMejaLt1.includes(meja)) {
 
         document.getElementById("menu").innerHTML = `
