@@ -1050,10 +1050,11 @@ function ambilPesananLt1() {
                 menu.harga * jumlah;
 
             daftarPesananLt1.push({
-                nama: menu.nama,
-                harga: menu.harga,
-                jumlah: jumlah,
-                subtotal: subtotal
+            id: menu.id,
+            nama: menu.nama,
+            harga: menu.harga,
+            jumlah: jumlah,
+            subtotal: subtotal
             });
         }
     });
